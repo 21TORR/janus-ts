@@ -3,20 +3,20 @@
 		"fix-lint": "pnpm run /^fix-lint:.*/",
 		"fix-lint:eslint": "eslint --fix --no-error-on-unmatched-pattern src stories || true",
 		"fix-lint:format": "dprint fmt",
+		"fix-lint:package.json": "sort-package-json",
 		"fix-lint:stylelint": "stylelint 'assets/**/*.{scss,css}' 'src/**/*.{scss,css}' --color --fix",
-		"fix-lint:package.json": "prettier-package-json --use-tabs --write",
 		"lint": "pnpm run /^lint:.*/",
 		"lint:eslint": "eslint --no-error-on-unmatched-pattern src stories",
 		"lint:format": "dprint check",
+		"lint:package.json": "sort-package-json --check",
 		"lint:stylelint": "stylelint 'assets/**/*.{scss,css}' 'src/**/*.{scss,css}' --color",
-		"lint:package.json": "prettier-package-json --use-tabs --list-different",
 		"test": "pnpm run /^test:.*/",
 		"test:typescript": "tsc --noEmit --diagnostics"
 	},
 	"devDependencies": {
 		"dprint": "^0.65.0",
 		"eslint": "^10.15.0",
-		"prettier-package-json": "^2.8.0",
+		"sort-package-json": "^4.1.0",
 		"stylelint": "^18.1.0",
 		"typescript": "^6.0.3"
 	},

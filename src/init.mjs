@@ -7,6 +7,13 @@ import {Buffer} from "node:buffer";
 import deepExtend from "deep-extend";
 import deepEqual from "deep-equal-json";
 
+/**
+ * Packages that are removed from the (dev) dependencies when initializing
+ */
+const DEPENDENCIES_TO_REMOVE = [
+	"prettier-package-json",
+];
+
 
 export function getSupportedAppTypes ()
 {
@@ -123,6 +130,19 @@ function mergePackageJson (sourcePackageJson, targetPackageJson)
 	const targetJson = readJSONSync(targetPackageJson);
 
 	const updatedTargetJson = deepExtend({}, targetJson, sourceJson);
+
+	for (const section of ["dependencies", "devDependencies"])
+	{
+		if (!updatedTargetJson[section])
+		{
+			continue;
+		}
+
+		for (const dependency of DEPENDENCIES_TO_REMOVE)
+		{
+			delete updatedTargetJson[section][dependency];
+		}
+	}
 
 	if (deepEqual(targetJson, updatedTargetJson))
 	{

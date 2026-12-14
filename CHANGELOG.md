@@ -1,3 +1,12 @@
+2.3.0
+=====
+
+* (feature) Automatically remove obsolete (dev) dependencies when running janus.
+* (improvement) Replace the unmaintained `prettier-package-json` with `sort-package-json` in both initial `package.json`.
+	* The key order changes slightly, so run `pnpm run fix-lint` once after updating.
+	* Running janus removes `prettier-package-json` from the dependencies.
+
+
 2.2.5
 =====
 
