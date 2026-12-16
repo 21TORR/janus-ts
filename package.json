@@ -2,21 +2,21 @@
 	"name": "@21torr/janus",
 	"version": "1.0.0-to-be-replaced",
 	"description": "All config files and tools for code style tools, formatters and linters for TS / JS / SCSS / CSS.",
-	"license": "MIT",
 	"homepage": "https://github.com/21TORR/janus-ts",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/21TORR/janus-ts.git"
 	},
+	"license": "MIT",
 	"type": "module",
 	"bin": {
 		"janus": "bin/cli.mjs"
 	},
 	"scripts": {
 		"fix-lint": "pnpm run /^fix-lint:.*/",
-		"fix-lint:package": "prettier-package-json --use-tabs --write",
+		"fix-lint:package": "sort-package-json",
 		"lint": "pnpm run /^lint:.*/",
-		"lint:package": "prettier-package-json --use-tabs --list-different",
+		"lint:package": "sort-package-json --check",
 		"prepare-release": "npm pack --dry-run && publint",
 		"test": "pnpm run /^test:.*/",
 		"test:eslint-nextjs": "eslint --config tests/next-js/eslint.config.mjs tests/next-js/test.ts",
@@ -47,8 +47,8 @@
 	},
 	"devDependencies": {
 		"eslint": "^9.39.2",
-		"prettier-package-json": "^2.8.0",
 		"publint": "^0.3.17",
+		"sort-package-json": "^4.1.0",
 		"stylelint": "^18.1.0"
 	},
 	"publishConfig": {
